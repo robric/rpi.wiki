@@ -44,7 +44,7 @@ The plan is to build a cluster based on the K3s distribution (https://k3s.io/). 
 
 1. Raspberry preparation
 
-I chose to rely on the latest available ubuntu server distribution (i.e. groovy). So far, this is business as usual: Use Rufus to image the SD card (plenty of doc on the internet to achieve that starting with https://ubuntu.com/download/raspberry-pi). Use 64b image for Rpi 4 and 32b image for Rpi 2. 
+I chose to rely on the latest available ubuntu server distribution (i.e. groovy/Ubuntu 20.04 LTS). So far, this is business as usual: use Rufus to image the SD card (plenty of doc on the internet to achieve that starting with https://ubuntu.com/download/raspberry-pi). Use 64b image for Rpi 4 and 32b image for Rpi 2. 
 
 2. Edit cgroup and hostname
 
@@ -102,6 +102,15 @@ Created symlink /etc/systemd/system/multi-user.target.wants/k3s.service → /etc
 
 ubuntu@ubuntu:~$ 
 ```
+
+Wait a few seconds, and the master is just running fine.
+```
+ubuntu@rpi-k3s-master:~$ sudo kubectl get nodes
+NAME             STATUS   ROLES    AGE   VERSION
+rpi-k3s-master   Ready    master   17h   v1.18.3+k3s1
+ubuntu@rpi-k3s-master:~$ 
+```
+
 
                                                                                      
                                                
