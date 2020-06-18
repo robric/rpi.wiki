@@ -12,28 +12,28 @@ So far, I have two Raspberry on my home network:
 The plan is to build a cluster based on the K3s distribution (https://k3s.io/). Static IP addresses are allocated on my Home DHCP server to both devices: 192.168.1.150 and .151
 
 ```                                                                                                                 
-          raspberry pi 4b                                                                raspberry pi 2          
-+--------------------------------+                                             +--------------------------------+
-|                                |                                             |                                |
-|                                |                                             |                                |
-|                                |                                             |                                |
-|                                |                                             |                                |
-|                                |                                             |                                |
-|                                |                                             |                                |
-|          kube-master           |                                             |          kubernetees           |
-|                                |                                             |             worker             |
-|                                |                                             |                                |
-|                                |                                             |                                |
-|                                |                                             |                                |
-|                                |                                             |                                |
-+--------------------------------+                                             +--------------------------------+
-                 | .150                                                                         | .150           
-                 |                                    192.168.1.0/24                            |                
-                 |                                                                              |                
-        ---------|-------------------------------------------|----------------------------------|------------    
-                                                             |                                                   
-                                                             |                                                   
-                                                             |  .1                                               
+          raspberry pi 4b                                                         raspberry pi 2          
++--------------------------------+                                      +--------------------------------+
+|                                |                                      |                                |
+|                                |                                      |                                |
+|                                |                                      |                                |
+|                                |                                      |                                |
+|                                |                                      |                                |
+|                                |                                      |                                |
+|          kube-master           |                                      |          kubernetees           |
+|                                |                                      |             worker             |
+|                                |                                      |                                |
+|                                |                                      |                                |
+|                                |                                      |                                |
+|                                |                                      |                                |
++--------------------------------+                                      +--------------------------------+
+                 | .150                                                                     | .150           
+                 |                                192.168.1.0/24                            |                
+                 |                                                                          |                
+        ---------|---------------------------------------|----------------------------------|------------    
+                                                         |                                                   
+                                                         |                                                   
+                                                         |  .1                                               
                                       +----------------------------------------------+                           
                                       |                 Home Router                  |                           
                                       |                                              |                           
@@ -84,5 +84,30 @@ And reboot
 ```
 ubuntu@ubuntu:~$ sudo reboot
 ```
-                                                                                                      
+3. Install K3s on master
+
+Here, rancher really made things very easy. Just copy paste a single line of command, this will execute a script that will install everything for you.
+```
+ubuntu@ubuntu:~$ curl -sfL https://get.k3s.io | sh -
+[INFO]  Finding release for channel stable
+[INFO]  Using v1.18.3+k3s1 as release
+[INFO]  Downloading hash https://github.com/rancher/k3s/releases/download/v1.18.3+k3s1/sha256sum-arm64.txt
+[INFO]  Downloading binary https://github.com/rancher/k3s/releases/download/v1.18.3+k3s1/k3s-arm64
+[INFO]  Verifying binary download
+[INFO]  Installing k3s to /usr/local/bin/k3s
+[INFO]  Creating /usr/local/bin/kubectl symlink to k3s
+[INFO]  Creating /usr/local/bin/crictl symlink to k3s
+[INFO]  Creating /usr/local/bin/ctr symlink to k3s
+[INFO]  Creating killall script /usr/local/bin/k3s-killall.sh
+[INFO]  Creating uninstall script /usr/local/bin/k3s-uninstall.sh
+[INFO]  env: Creating environment file /etc/systemd/system/k3s.service.env
+[INFO]  systemd: Creating service file /etc/systemd/system/k3s.service
+[INFO]  systemd: Enabling k3s unit
+Created symlink /etc/systemd/system/multi-user.target.wants/k3s.service → /etc/systemd/system/k3s.service.
+[INFO]  systemd: Starting k3s
+
+ubuntu@ubuntu:~$ 
+```
+
+                                                                                     
                                                
