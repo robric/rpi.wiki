@@ -1,3 +1,7 @@
+# References
+
+Most information for k3s installation from rancher site. The [rancher quick start guide](https://rancher.com/docs/k3s/latest/en/quick-start/)  is pretty straightforward.
+
 # Objectives
 
 * Get more hindsight on Kubernetees with hands-on by build my own test custom controller.
