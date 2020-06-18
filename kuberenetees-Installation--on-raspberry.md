@@ -115,6 +115,37 @@ rpi-k3s-master   Ready    master   17h   v1.18.3+k3s1
 ubuntu@rpi-k3s-master:~$ 
 ```
 
+4. Install k3s on worker
+
+Here you must first get the token from the master node. This information is stored in /var/lib/rancher/k3s/server/node-token. 
+```
+ubuntu@rpi-k3s-master:~$ sudo cat /var/lib/rancher/k3s/server/node-token
+K10e76ac36dec1c3d5774e5dabc1c755fd7e01950181af8f0f924ba01d3e0228060::server:55e7b3dae360883b01a6f6d59e55bdf6
+ubuntu@rpi-k3s-master:~$ 
+```
+Then launch the installation script with K3s_TOKEN and K3S_SERVER environment variables to specifiy the role of the 
+```
+ubuntu@rpi-k3s-worker1:~$ curl -sfL https://get.k3s.io | K3S_URL=https://192.168.1.150:6443 K3S_TOKEN=K10e76ac36dec1c3d5774e5dabc1c755fd7e01950181af8f0f924ba01d3e0228060::server:55e7b3dae360883b01a6f6d59e55bdf6 sh -
+[INFO]  Finding release for channel stable
+[INFO]  Using v1.18.4+k3s1 as release
+[INFO]  Downloading hash https://github.com/rancher/k3s/releases/download/v1.18.4+k3s1/sha256sum-arm.txt
+[INFO]  Downloading binary https://github.com/rancher/k3s/releases/download/v1.18.4+k3s1/k3s-armhf
+[INFO]  Verifying binary download
+[INFO]  Installing k3s to /usr/local/bin/k3s
+[INFO]  Creating /usr/local/bin/kubectl symlink to k3s
+[INFO]  Creating /usr/local/bin/crictl symlink to k3s
+[INFO]  Creating /usr/local/bin/ctr symlink to k3s
+[INFO]  Creating killall script /usr/local/bin/k3s-killall.sh
+[INFO]  Creating uninstall script /usr/local/bin/k3s-agent-uninstall.sh
+[INFO]  env: Creating environment file /etc/systemd/system/k3s-agent.service.env
+[INFO]  systemd: Creating service file /etc/systemd/system/k3s-agent.service
+[INFO]  systemd: Enabling k3s-agent unit
+Created symlink /etc/systemd/system/multi-user.target.wants/k3s-agent.service → /etc/systemd/system/k3s-agent.service.
+
+[INFO]  systemd: Starting k3s-agent
+ubuntu@rpi-k3s-worker1:~$ 
+```
+
 
                                                                                      
                                                
