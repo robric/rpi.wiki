@@ -5,8 +5,8 @@ Followed mostly this tutorial https://linuxconfig.org/how-to-install-kubernetes-
 
 # Objectives
 
-Get more hindsight on Kubernetees with hands-on by build my own test custom controller.
-Use cheap Home Lab based on Raspberry in order to have access any time.
+* Get more hindsight on Kubernetees with hands-on by build my own test custom controller.
+* Use cheap Home Lab based on Raspberry in order to have access any time.
 
 # Lab Details:
 
@@ -17,7 +17,7 @@ So far, I have two Raspberry on my home network:
 
 The plan is to build a cluster based on the K3s distribution (https://k3s.io/). Static IP addresses are allocated on my Home DHCP server to both devices: 192.168.1.150 and .151
 
-'''
+``` 
           raspberry pi 4b                                                  raspberry pi 2          
 +--------------------------------+                               +--------------------------------+
 |                                |                               |                                |
@@ -43,4 +43,4 @@ The plan is to build a cluster based on the K3s distribution (https://k3s.io/). 
                                       |                                              |                           
                                       +----------------------------------------------+                           
 
-'''
+```
