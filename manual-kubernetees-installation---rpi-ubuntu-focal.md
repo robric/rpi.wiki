@@ -5,8 +5,8 @@ Followed mostly this tutorial https://linuxconfig.org/how-to-install-kubernetes-
 
 # Objectives
 
-    Get more hindsight on Kubernetees with hands-on by build my own test custom controller.
-    Use cheap Home Lab based on Raspberry in order to have access any time.
+Get more hindsight on Kubernetees with hands-on by build my own test custom controller.
+Use cheap Home Lab based on Raspberry in order to have access any time.
 
 # Lab Details:
 
