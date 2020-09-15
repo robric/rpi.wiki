@@ -44,3 +44,41 @@ The plan is to build a cluster based on the K3s distribution (https://k3s.io/). 
                                       +----------------------------------------------+                           
 
 ```
+
+# Docker Installation
+
+```
+sudo apt update
+sudo apt install docker.io
+```
+
+Start docker services
+```
+sudo systemctl start docker
+sudo systemctl enable docker
+```
+
+# Kubernetees installation
+
+??? Not sure this is by default afaik in ubuntu-server images
+
+```
+sudo apt install apt-transport-https curl
+```
+Next, add the Kubernetes signing key to both systems:
+
+```
+curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add
+```
+
+Add the Kubernetes package repository. Ubuntu 16.04 Xenial Xerus is the latest Kubernetes repository available.
+
+```
+sudo apt-add-repository "deb http://apt.kubernetes.io/ kubernetes-xenial main"
+```
+
+Install Kubernetes:
+
+```
+sudo apt install kubeadm kubelet kubectl kubernetes-cni
+```
