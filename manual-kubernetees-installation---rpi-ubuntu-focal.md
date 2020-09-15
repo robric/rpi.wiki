@@ -15,7 +15,7 @@ So far, I have two Raspberry on my home network:
     Raspberry pi4b / 4gbps memory ==> kubernetees master
     Raspberry pi2 / 1 Gbps memory ==> kubernetees worker
 
-The plan is to build a cluster based on the K3s distribution (https://k3s.io/). Static IP addresses are allocated on my Home DHCP server to both devices: 192.168.1.150 and .151
+The plan is to build a kubernetees cluster. Static IP addresses are allocated on my Home DHCP server to both devices: 192.168.1.150 and .151
 
 ``` 
           raspberry pi 4b                                                  raspberry pi 2          
@@ -82,3 +82,15 @@ Install Kubernetes:
 ```
 sudo apt install kubeadm kubelet kubectl kubernetes-cni
 ```
+
+# Disable swap memory
+
+Kubernetees requires that swap is turned off.
+```
+sudo swapoff -a
+```
+
+??? nothing in /etc/fsatb
+
+# set hostname
+sudo hostnamectl set-hostname pi-master
